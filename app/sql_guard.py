@@ -95,7 +95,8 @@ class Guard(Visitor):
 class DataProjection(Visitor):
     """Detect a column or COUNT(*) in a direct answer expression."""
 
-    grounded = False
+    def __init__(self):
+        self.grounded = False
 
     def visit_ColumnRef(self, ancestors, node):
         self.grounded = True

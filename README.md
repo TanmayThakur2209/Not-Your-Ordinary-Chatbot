@@ -15,7 +15,7 @@ The guard rejects writes, multi-statement requests, unsupported functions, unrec
 Install dependencies and configure `LLM_API_KEY` and `CLOUDFLARE_ACCOUNT_ID` for the default Cloudflare model. Then run:
 
 ```sh
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python -m app --host 0.0.0.0 --port 8000
 ```
 
