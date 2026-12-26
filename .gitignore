@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.vercel/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+*.xlsx
+*.mp4
+*.log

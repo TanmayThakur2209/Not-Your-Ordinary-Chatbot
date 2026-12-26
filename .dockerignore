@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+.vercel
+data
+tests
+scripts
+__pycache__
+**/__pycache__
+*.xlsx
+*.mp4
