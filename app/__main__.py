@@ -15,7 +15,7 @@ def main():
     args = parser.parse_args()
     if sys.platform == 'win32':
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-    uvicorn.run('app.main:app', host=args.host, port=args.port, access_log=False,
+    uvicorn.run('app.main:app', host=args.host, port=args.port, access_log=False, loop='none',
                 env_file='.env' if Path('.env').is_file() else None)
 
 

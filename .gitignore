@@ -10,3 +10,6 @@ data/
 *.xlsx
 *.mp4
 *.log
+
+.vercel
+.env*

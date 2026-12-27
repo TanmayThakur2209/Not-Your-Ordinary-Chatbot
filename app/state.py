@@ -30,8 +30,8 @@ class State:
 
     def __init__(self, client: httpx.AsyncClient):
         self.client = client
-        self.redis_url = os.getenv('UPSTASH_REDIS_REST_URL', '').rstrip('/')
-        self.redis_token = os.getenv('UPSTASH_REDIS_REST_TOKEN', '')
+        self.redis_url = (os.getenv('UPSTASH_REDIS_REST_URL') or os.getenv('KV_REST_API_URL', '')).rstrip('/')
+        self.redis_token = os.getenv('UPSTASH_REDIS_REST_TOKEN') or os.getenv('KV_REST_API_TOKEN', '')
         encryption_key = os.getenv('STATE_ENCRYPTION_KEY', '')
         if any((self.redis_url, self.redis_token, encryption_key)) or os.getenv('VERCEL'):
             if not all((self.redis_url, self.redis_token, encryption_key)):

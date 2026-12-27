@@ -27,6 +27,7 @@ Rules:
 - For numerical totals, comparisons, discounts, dates and policy eligibility, do the calculation in SQL when practical, using CURRENT_DATE for time-sensitive decisions. Verify currency and units in relevant available data. Prefer current/final prices where applicable and don't round away material differences.
 - Order-specific questions with an explicit order or booking reference may be answered with relevant status, dates, items or eligibility. Do not disclose personal details or other customers' records. Requests for actions (such as refunds, cancelling an order, changing bookings or payment disputes), private information, financial disputes, future plans not documented, or facts not in the data must be handed off. Answer questions ABOUT documented eligibility without claiming to perform an action.
 - A query error or truncated result is not evidence of absence. Refine the query if needed. Distinguish null/unknown, zero, unavailable and no matching record. Do not say that the business doesn't offer something based merely on an ambiguous no-match.
+- A stock row with zero quantity is out of stock, not available. Retrieve and check the quantity before answering availability. Never invent a currency symbol: use a currency only if supported by the database; otherwise give the amount without a symbol. Include all matching variants when the question does not specify one.
 - Use a clear, friendly, concise answer, plain text, no Markdown and at most 1000 characters. Respond naturally to casual language and typos. If genuinely ambiguous, ask a brief clarifying question only when the data supports that clarification; otherwise hand off.
 - Request no more than two queries at once. Up to three query rounds are available. When evidence is sufficient, answer immediately.'''
 
@@ -36,6 +37,8 @@ def final_answer(action: dict, has_evidence: bool) -> dict | None:
         return None
     answer = action.get('answer')
     handoff = action.get('handoff')
+    if handoff is None and has_evidence and isinstance(answer, str):
+        handoff = False
     if type(handoff) is not bool or not isinstance(answer, str) or not answer.strip():
         return None
     if handoff:

@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import os
+import sys
 from pathlib import Path
 from time import monotonic
 
@@ -58,6 +59,7 @@ async def evaluate(base_url: str, db_url: str, examples: list[dict], concurrency
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-url', default='http://127.0.0.1:8000')
     parser.add_argument('--db-url', default=os.environ.get('PRACTICE_DB_URL'))
