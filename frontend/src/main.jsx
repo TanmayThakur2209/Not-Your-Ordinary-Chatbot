@@ -185,7 +185,7 @@ function App() {
           </div>
         </form>
         <p className="mt-auto hidden pt-8 text-sm text-[var(--muted)] min-[800px]:block">
-          Sessions expire automatically.
+          Prototype Frontend for API Testing
         </p>
       </aside>
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -200,21 +200,51 @@ function App() {
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <button
-              className="min-h-11 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--input)] px-3 text-sm font-semibold text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-45 min-[800px]:px-4"
-              type="button"
-              disabled={!sourceId || busy}
-              onClick={newChat}
-            >
-              + New chat
-            </button>
-            <button
               className="min-h-11 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--input)] px-3 text-sm font-semibold text-[var(--text)] min-[800px]:px-4"
               type="button"
               onClick={toggleTheme}
               aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
               aria-pressed={dark}
             >
-              {dark ? "? Light" : "? Dark"}
+              <span className="flex items-center gap-2">
+                {dark ? (
+                  <svg
+                    aria-hidden="true"
+                    className="h-5 w-5 text-slate-500"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z" />
+                  </svg>
+                ) : (
+                  <svg
+                    aria-hidden="true"
+                    className="h-5 w-5 text-emerald-400"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                  </svg>
+                )}
+                <span>{dark ? "Dark" : "Light"}</span>
+              </span>
+            </button>
+            <button
+              className="min-h-11 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--input)] px-3 text-sm font-semibold text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-45 min-[800px]:px-4"
+              type="button"
+              disabled={!sourceId || busy}
+              onClick={newChat}
+            >
+              + New chat
             </button>
           </div>
         </header>
