@@ -185,7 +185,7 @@ function App() {
           </div>
         </form>
         <p className="mt-auto hidden pt-8 text-sm text-[var(--muted)] min-[800px]:block">
-          Live PostgreSQL workspace
+          Prototype Frontend for API Testing
         </p>
       </aside>
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
