@@ -49,6 +49,16 @@ def test_unknown_source_hands_off():
         assert post_chat(client, 'unknown', 's', 'hello')['handoff'] is True
 
 
+def test_frontend_and_assets_are_available():
+    with TestClient(app) as client:
+        response = client.get('/')
+        assert response.status_code == 200
+        assert '/assets/style.css' in response.text
+        assert '/assets/chat.js' in response.text
+        assert client.get('/assets/style.css').status_code == 200
+        assert client.get('/assets/chat.js').status_code == 200
+
+
 @pytest.mark.skipif(not os.getenv('TEST_DB_URL'), reason='requires local practice Postgres')
 def test_practice_db_and_session_isolation():
     with TestClient(app) as client:

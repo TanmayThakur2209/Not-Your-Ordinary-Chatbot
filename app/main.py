@@ -7,6 +7,7 @@ import httpx
 import psycopg
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.assistant import HANDOFF, answer_question
@@ -44,6 +45,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title='Ekam Customer Support API', lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.mount('/assets', StaticFiles(directory=Path(__file__).resolve().parent.parent / 'public' / 'assets', check_dir=False), name='assets')
 
 
 @app.get('/', include_in_schema=False)
