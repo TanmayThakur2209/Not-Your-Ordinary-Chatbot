@@ -1,6 +1,43 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   --font-sans: "DM Sans", sans-serif;
-  --font-serif: "Instrument Serif", serif;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --page: #f4f6fb;
+  --surface: #ffffff;
+  --sidebar: #e9edf7;
+  --input: #ffffff;
+  --border: #d8deec;
+  --text: #1d2940;
+  --muted: #596b85;
+  --accent: #405da8;
+  --button: #405da8;
+  --focus: #c3d1f4;
+  --user-bubble: #dce6fb;
+  --user-border: #cbd9f5;
+  --assistant-badge: #e4ebfc;
+  --handoff: #885622;
+  --error: #a53038;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111827;
+  --surface: #1b2638;
+  --sidebar: #161f30;
+  --input: #253247;
+  --border: #35445b;
+  --text: #edf2fb;
+  --muted: #b5c1d3;
+  --accent: #7799ee;
+  --button: #405da8;
+  --focus: #3f588e;
+  --user-bubble: #334d7d;
+  --user-border: #496494;
+  --assistant-badge: #293d60;
+  --handoff: #f1c182;
+  --error: #ffadb0;
 }

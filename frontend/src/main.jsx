@@ -28,6 +28,14 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showConnection, setShowConnection] = useState(true);
+  const [dark, setDark] = useState(() => {
+    try {
+      return localStorage.getItem("theme") === "dark";
+    } catch {
+      return false;
+    }
+  });
   const conversation = useRef(null);
   const textarea = useRef(null);
 
@@ -35,6 +43,16 @@ function App() {
     if (conversation.current)
       conversation.current.scrollTop = conversation.current.scrollHeight;
   }, [messages, busy]);
+
+  function toggleTheme() {
+    const next = !dark;
+    setDark(next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+  }
 
   function newChat() {
     setSessionId(crypto.randomUUID());
@@ -54,6 +72,7 @@ function App() {
       setSourceId(result.source_id);
       setDbUrl("");
       setStatus({ text: "Database connected", kind: "connected" });
+      setShowConnection(false);
       newChat();
     } catch (error) {
       setStatus({ text: error.message, kind: "error" });
@@ -90,40 +109,43 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f8f3] text-[#253b33] font-sans text-sm flex flex-col min-[701px]:grid min-[701px]:grid-cols-[300px_1fr]">
-      <aside className="flex flex-col border-b border-[#dfe7df] bg-[#edf2e9] p-[18px] min-[701px]:border-b-0 min-[701px]:border-r min-[701px]:border-[#e0e8dc] min-[701px]:px-[25px] min-[701px]:py-8">
-        <div className="flex items-center gap-2.5 text-xl font-bold tracking-[-0.7px]">
-          <span className="grid h-[34px] w-[34px] place-items-center rounded-[11px] bg-[#486f58] font-serif text-[25px] font-normal text-white">
-            e
-          </span>
-          ekam
-        </div>
-        <div className="mt-[18px] mb-3 min-[701px]:mt-9 min-[701px]:mb-[22px]">
-          <span className="text-[10px] font-bold tracking-[1.5px] uppercase text-[#75867a]">
-            Your workspace
-          </span>
-          <h2 className="my-[6px] font-serif text-[23px] leading-[1.05] min-[701px]:my-3 min-[701px]:text-[27px]">
-            Connected to
-            <br />
-            your data.
+    <div
+      data-theme={dark ? "dark" : "light"}
+      className="flex h-dvh min-h-0 flex-col overflow-hidden bg-[var(--page)] font-sans text-[16px] text-[var(--text)] min-[800px]:grid min-[800px]:grid-cols-[320px_minmax(0,1fr)]"
+    >
+      <aside className="shrink-0 border-b border-[var(--border)] bg-[var(--sidebar)] px-4 py-3 min-[800px]:flex min-[800px]:flex-col min-[800px]:border-r min-[800px]:border-b-0 min-[800px]:px-6 min-[800px]:py-7">
+        <div className="hidden min-[800px]:block">
+          <p className="text-[13px] font-bold tracking-[0.12em] text-[var(--accent)] uppercase">
+            Workspace
+          </p>
+          <h2 className="mt-4 text-[24px] font-bold tracking-tight">
+            Database connection
           </h2>
-          <p className="leading-[1.6] text-[#718078]">
-            Ask questions and get answers from your database.
+          <p className="mt-2 leading-6 text-[var(--muted)]">
+            Connect your data to start a conversation.
           </p>
         </div>
+        <button
+          type="button"
+          onClick={() => setShowConnection(!showConnection)}
+          aria-expanded={showConnection}
+          className="flex min-h-11 w-full items-center justify-between text-left font-semibold text-[var(--text)] min-[800px]:hidden"
+        >
+          <span>{sourceId ? "Database connected" : "Connect a database"}</span>
+          <span className="text-sm text-[var(--accent)]">
+            {showConnection ? "Close" : "Manage"}
+          </span>
+        </button>
         <form
-          className="rounded-[14px] border border-[#dce6d9] bg-[#f9fbf7] p-3 min-[701px]:p-[18px]"
+          className={`mt-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 min-[800px]:mt-7 min-[800px]:block ${showConnection ? "block" : "hidden"}`}
           onSubmit={connect}
         >
-          <label
-            className="mb-[9px] block text-xs font-semibold"
-            htmlFor="db-url"
-          >
+          <label className="mb-2 block text-sm font-semibold" htmlFor="db-url">
             PostgreSQL connection URL
           </label>
           <div className="relative">
             <input
-              className="w-full rounded-lg border border-[#d9e3d7] bg-white py-[11px] pr-[38px] pl-[11px] text-xs text-[#253b33] outline-none focus:border-[#80a48b] focus:ring-3 focus:ring-[#dceade]"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--input)] py-3 pr-16 pl-3 text-base text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--focus)]"
               id="db-url"
               type={visible ? "text" : "password"}
               placeholder="postgresql://..."
@@ -135,7 +157,7 @@ function App() {
               onChange={(event) => setDbUrl(event.target.value)}
             />
             <button
-              className="absolute top-[5px] right-[5px] cursor-pointer border-0 bg-transparent p-[6px] text-[11px] text-[#6c7d71]"
+              className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-sm font-semibold text-[var(--accent)]"
               type="button"
               onClick={() => setVisible(!visible)}
               aria-label={
@@ -146,89 +168,92 @@ function App() {
             </button>
           </div>
           <button
-            className="mt-3 w-full cursor-pointer rounded-lg border-0 bg-[#476d56] p-[11px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-3 min-h-11 w-full cursor-pointer rounded-xl bg-[var(--button)] px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
             disabled={busy}
           >
             {sourceId ? "Connect another database" : "Connect database"}
           </button>
           <div
-            className={`mt-[14px] flex min-h-[18px] items-center gap-[7px] text-xs ${status.kind === "error" ? "text-[#a3463f]" : "text-[#75867a]"}`}
+            className={`mt-3 flex min-h-5 items-center gap-2 text-sm ${status.kind === "error" ? "text-[var(--error)]" : "text-[var(--muted)]"}`}
             role="status"
           >
             <span
-              className={`h-[7px] w-[7px] shrink-0 rounded-full ${status.kind === "connected" ? "bg-[#5b9a6c]" : "bg-[#b4beb2]"}`}
+              className={`h-2 w-2 shrink-0 rounded-full ${status.kind === "connected" ? "bg-emerald-500" : "bg-[var(--muted)]"}`}
             />
             <span>{status.text}</span>
           </div>
         </form>
-        <div className="mt-auto hidden pt-[30px] text-[11px] leading-relaxed text-[#95a399] min-[701px]:block">
+        <p className="mt-auto hidden pt-8 text-sm text-[var(--muted)] min-[800px]:block">
           Sessions expire automatically.
-        </div>
+        </p>
       </aside>
-      <main className="flex h-[65vh] min-h-[450px] min-w-0 flex-col min-[701px]:h-screen min-[701px]:min-h-0">
-        <header className="flex h-[60px] shrink-0 items-center justify-between border-b border-[#dfe7df] bg-[#f9fbf7] px-5 min-[701px]:h-[78px] min-[701px]:px-[42px]">
-          <div>
-            <strong className="text-[13px]">Database assistant</strong>
-            <span className="mt-1 block text-[11px] text-[#98a69c]">
+      <main className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex min-h-[76px] shrink-0 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 min-[800px]:min-h-[88px] min-[800px]:px-10">
+          <div className="min-w-0">
+            <h1 className="text-lg font-bold tracking-tight min-[800px]:text-xl">
+              Database assistant
+            </h1>
+            <p className="mt-0.5 text-sm text-[var(--muted)] min-[800px]:text-base">
               Ask anything about your data
-            </span>
+            </p>
           </div>
-          <button
-            className="cursor-pointer rounded-lg border border-[#dce6dc] bg-white px-[13px] py-[9px] text-xs font-semibold text-[#587061] disabled:cursor-not-allowed disabled:opacity-45"
-            type="button"
-            disabled={!sourceId || busy}
-            onClick={newChat}
-          >
-            + New chat
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              className="min-h-11 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--input)] px-3 text-sm font-semibold text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-45 min-[800px]:px-4"
+              type="button"
+              disabled={!sourceId || busy}
+              onClick={newChat}
+            >
+              + New chat
+            </button>
+            <button
+              className="min-h-11 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--input)] px-3 text-sm font-semibold text-[var(--text)] min-[800px]:px-4"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={dark}
+            >
+              {dark ? "? Light" : "? Dark"}
+            </button>
+          </div>
         </header>
         <section
-          className="flex-1 overflow-auto px-[18px] py-[25px] min-[701px]:px-6 min-[701px]:py-[42px]"
+          className="min-h-0 flex-1 overflow-y-auto px-4 py-6 min-[800px]:px-8 min-[800px]:py-10"
           ref={conversation}
           aria-label="Conversation"
           aria-live="polite"
         >
-          <div className="mx-auto max-w-[750px]">
+          <div className="mx-auto max-w-[800px]">
             {messages.length === 0 && (
-              <div className="py-[6vh] text-center min-[701px]:pt-[8vh] min-[701px]:pb-[30px]">
-                <div className="mx-auto mb-[18px] grid h-12 w-12 place-items-center rounded-[17px] bg-[#e5efe2] text-[21px] text-[#5d8266]">
-                  ✳
-                </div>
-                <span className="text-[10px] font-bold tracking-[1.5px] uppercase text-[#75867a]">
-                  A little clarity, on demand
-                </span>
-                <h1 className="mt-[13px] mb-3 font-serif text-[38px] leading-[1.1] tracking-[-1px] min-[701px]:text-5xl">
-                  Good questions.
-                  <br />
-                  <em className="font-normal text-[#779c7c]">
-                    Grounded answers.
-                  </em>
-                </h1>
-                <p className="leading-[1.7] text-[#89988d]">
+              <div className="py-[8vh] text-center">
+                <h2 className="text-3xl font-bold tracking-tight min-[800px]:text-4xl">
+                  How can I help?
+                </h2>
+                <p className="mt-3 text-base leading-7 text-[var(--muted)]">
                   {sourceId
-                    ? "Your database is connected. What would you like to know?"
+                    ? "Your database is connected. Ask a question to get started."
                     : "Connect a database to start a conversation."}
                 </p>
               </div>
             )}
-            <div className="flex flex-col gap-[22px]">
+            <div className="flex flex-col gap-5">
               {messages.map((message, index) => (
                 <div
-                  className={`flex items-start gap-[11px] ${message.user ? "justify-end" : ""}`}
+                  className={`flex items-start gap-3 ${message.user ? "justify-end" : ""}`}
                   key={index}
                 >
                   {!message.user && (
-                    <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] bg-[#e5efe2] font-serif text-xl text-[#5d8266]">
-                      e
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--assistant-badge)] text-xs font-bold text-[var(--accent)]">
+                      AI
                     </div>
                   )}
                   <div
-                    className={`max-w-[85%] border px-4 py-[13px] leading-[1.65] whitespace-pre-wrap [overflow-wrap:anywhere] ${message.user ? "rounded-[15px_3px_15px_15px] border-[#e8f0e5] bg-[#e8f0e5]" : "rounded-[3px_15px_15px_15px] border-[#e1e9df] bg-white"}`}
+                    className={`max-w-[88%] rounded-2xl border px-4 py-3 text-base leading-7 whitespace-pre-wrap [overflow-wrap:anywhere] ${message.user ? "border-[var(--user-border)] bg-[var(--user-bubble)]" : "border-[var(--border)] bg-[var(--surface)]"}`}
                   >
                     {message.text}
                     {message.handoff && (
-                      <div className="mt-[7px] text-[11px] font-bold text-[#9b7047]">
+                      <div className="mt-2 text-sm font-semibold text-[var(--handoff)]">
                         Human assistance requested
                       </div>
                     )}
@@ -236,11 +261,11 @@ function App() {
                 </div>
               ))}
               {busy && sourceId && messages.length > 0 && (
-                <div className="flex items-start gap-[11px]">
-                  <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] bg-[#e5efe2] font-serif text-xl text-[#5d8266]">
-                    e
+                <div className="flex items-start gap-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--assistant-badge)] text-xs font-bold text-[var(--accent)]">
+                    AI
                   </div>
-                  <div className="max-w-[85%] rounded-[3px_15px_15px_15px] border border-[#e1e9df] bg-white px-4 py-[13px] leading-[1.65] whitespace-pre-wrap [overflow-wrap:anywhere]">
+                  <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base">
                     Thinking...
                   </div>
                 </div>
@@ -248,16 +273,16 @@ function App() {
             </div>
           </div>
         </section>
-        <div className="px-[18px] pb-[18px] min-[701px]:px-6 min-[701px]:pb-[25px]">
+        <div className="shrink-0 border-t border-[var(--border)] bg-[var(--page)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] min-[800px]:border-0 min-[800px]:px-8 min-[800px]:pb-6">
           <form
-            className="mx-auto flex max-w-[750px] items-end gap-2.5 rounded-[14px] border border-[#dce6db] bg-white py-2.5 pr-2.5 pl-[17px] shadow-[0_5px_20px_#3b604009]"
+            className="mx-auto flex max-w-[800px] items-end gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2.5 pl-4 shadow-sm"
             onSubmit={send}
           >
             <label className="sr-only" htmlFor="message">
               Your message
             </label>
             <textarea
-              className="min-h-[39px] max-h-[130px] flex-1 resize-none border-0 bg-transparent py-2.5 text-[#253b33] outline-none placeholder:text-[#a2aea4]"
+              className="min-h-11 max-h-[130px] min-w-0 flex-1 resize-none border-0 bg-transparent py-2.5 text-base text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
               id="message"
               ref={textarea}
               rows="1"
@@ -282,17 +307,14 @@ function App() {
               }}
             />
             <button
-              className="h-[39px] w-[39px] shrink-0 cursor-pointer rounded-[10px] border-0 bg-[#476d56] text-lg text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl bg-[var(--button)] text-xl font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
               type="submit"
               aria-label="Send message"
               disabled={!sourceId || busy}
             >
-              ↑
+              ?
             </button>
           </form>
-          <p className="mt-3 text-center text-[10px] text-[#a6b1a7]">
-            Answers are based on the connected database.
-          </p>
         </div>
       </main>
     </div>
