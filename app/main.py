@@ -1,5 +1,6 @@
 import asyncio
 from contextlib import asynccontextmanager
+from pathlib import Path
 from uuid import uuid4
 
 import httpx
@@ -98,4 +99,5 @@ async def chat(request: ChatRequest):
         return HANDOFF.copy()
 
 
-app.frontend('/', directory='public')
+if Path('public').is_dir():
+    app.frontend('/', directory='public')
