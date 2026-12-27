@@ -185,7 +185,7 @@ function App() {
           </div>
         </form>
         <p className="mt-auto hidden pt-8 text-sm text-[var(--muted)] min-[800px]:block">
-          Prototype Frontend for API Testing
+          Live PostgreSQL workspace
         </p>
       </aside>
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -342,7 +342,18 @@ function App() {
               aria-label="Send message"
               disabled={!sourceId || busy}
             >
-              ?
+              <svg
+                aria-hidden="true"
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
             </button>
           </form>
         </div>

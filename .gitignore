@@ -12,3 +12,4 @@ data/
 *.xlsx
 *.mp4
 *.log
+output/
