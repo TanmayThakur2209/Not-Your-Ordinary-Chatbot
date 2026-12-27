@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ekam — Database assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--ink:#253b33;--muted:#718078;--line:#dfe7df;--paper:#f6f8f3;--green:#476d56;--soft:#edf3ea}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,textarea{font:inherit}button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:300px 1fr}.sidebar{background:#edf2e9;padding:32px 25px;display:flex;flex-direction:column;border-right:1px solid #e0e8dc}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.7px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;background:#486f58;color:white;border-radius:11px;font-family:'Instrument Serif',serif;font-size:25px;font-weight:400}.sidebar-copy{margin:36px 0 22px}.eyebrow{text-transform:uppercase;font-size:10px;letter-spacing:1.5px;font-weight:700;color:#75867a}.sidebar h2{font-family:'Instrument Serif',serif;font-size:27px;font-weight:400;line-height:1.05;margin:12px 0}.sidebar p{line-height:1.6;color:#718078;margin:0}.connection{background:#f9fbf7;border:1px solid #dce6d9;border-radius:14px;padding:18px}.connection label{display:block;font-weight:600;font-size:12px;margin-bottom:9px}.input-wrap{position:relative}.connection input{width:100%;border:1px solid #d9e3d7;border-radius:8px;padding:11px 38px 11px 11px;background:white;outline:none;color:var(--ink);font-size:12px}.connection input:focus,textarea:focus{border-color:#80a48b;box-shadow:0 0 0 3px #dceade}.reveal{position:absolute;right:5px;top:5px;border:0;background:transparent;color:#6c7d71;font-size:11px;padding:6px}.primary{width:100%;border:0;border-radius:8px;background:var(--green);color:white;padding:11px;font-weight:600;margin-top:12px}.primary:disabled,.send:disabled{opacity:.48;cursor:not-allowed}.status{display:flex;align-items:center;gap:7px;color:#75867a;font-size:12px;margin-top:14px;min-height:18px}.dot{width:7px;height:7px;border-radius:50%;background:#b4beb2;flex:none}.connected .dot{background:#5b9a6c}.error{color:#a3463f!important}.sidebar-footer{margin-top:auto;padding-top:30px;color:#95a399;font-size:11px;line-height:1.6}.main{min-width:0;display:flex;flex-direction:column;height:100vh}.topbar{height:78px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;background:#f9fbf7}.topbar strong{font-size:13px}.topbar span{display:block;font-size:11px;color:#98a69c;margin-top:4px}.new-chat{border:1px solid #dce6dc;border-radius:8px;background:#fff;color:#587061;padding:9px 13px;font-size:12px;font-weight:600}.new-chat:disabled{opacity:.45;cursor:not-allowed}.conversation{flex:1;overflow:auto;padding:42px 24px}.inner{max-width:750px;margin:0 auto}.welcome{text-align:center;padding:8vh 0 30px}.welcome-icon{width:48px;height:48px;border-radius:17px;background:#e5efe2;color:#5d8266;display:grid;place-items:center;margin:0 auto 18px;font-size:21px}.welcome .eyebrow{color:#92a796}.welcome h1{font:400 48px/1.1 'Instrument Serif',serif;letter-spacing:-1px;margin:13px 0 12px}.welcome h1 em{color:#779c7c;font-weight:400}.welcome p{margin:0;color:#89988d;line-height:1.7}.messages{display:flex;flex-direction:column;gap:22px}.message{display:flex;gap:11px;align-items:flex-start}.avatar{width:30px;height:30px;border-radius:10px;background:#e5efe2;color:#5d8266;display:grid;place-items:center;flex:none;font:20px 'Instrument Serif',serif}.bubble{max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;padding:13px 16px;border:1px solid #e1e9df;border-radius:3px 15px 15px 15px;background:#fff}.message.user{justify-content:flex-end}.user .bubble{background:#e8f0e5;border-color:#e8f0e5;border-radius:15px 3px 15px 15px}.handoff{font-size:11px;color:#9b7047;margin-top:7px;font-weight:700}.composer-area{padding:0 24px 25px}.composer{max-width:750px;margin:auto;border:1px solid #dce6db;border-radius:14px;background:white;padding:10px 10px 10px 17px;display:flex;align-items:end;gap:10px;box-shadow:0 5px 20px #3b604009}.composer textarea{border:0;resize:none;outline:0;box-shadow:none;flex:1;min-height:39px;max-height:130px;padding:10px 0;background:transparent;color:var(--ink)}.composer textarea:focus{box-shadow:none}.composer textarea::placeholder{color:#a2aea4}.send{width:39px;height:39px;border:0;border-radius:10px;background:var(--green);color:white;font-size:18px;flex:none}.hint{text-align:center;color:#a6b1a7;font-size:10px;margin:12px 0 0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+    @media(max-width:700px){.layout{display:flex;flex-direction:column}.sidebar{padding:18px;border-right:0;border-bottom:1px solid var(--line)}.sidebar-copy{margin:18px 0 12px}.sidebar h2{font-size:23px;margin:6px 0}.connection{padding:12px}.sidebar-footer{display:none}.main{height:65vh;min-height:450px}.topbar{height:60px;padding:0 20px}.welcome{padding:6vh 0}.welcome h1{font-size:38px}.conversation{padding:25px 18px}.composer-area{padding:0 18px 18px}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">e</span>ekam</div>
+      <div class="sidebar-copy"><span class="eyebrow">Your workspace</span><h2>Connected to<br>your data.</h2><p>Ask questions and get answers from your database.</p></div>
+      <form class="connection" id="connect-form">
+        <label for="db-url">PostgreSQL connection URL</label>
+        <div class="input-wrap"><input id="db-url" type="password" placeholder="postgresql://..." required autocomplete="off" spellcheck="false"><button class="reveal" type="button" id="reveal" aria-label="Show connection URL">Show</button></div>
+        <button class="primary" id="connect-button" type="submit">Connect database</button>
+        <div class="status" id="status" role="status"><span class="dot"></span><span id="status-text">Not connected</span></div>
+      </form>
+      <div class="sidebar-footer">Your conversation stays in this browser session.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><strong>Database assistant</strong><span>Ask anything about your data</span></div><button class="new-chat" id="new-chat" type="button" disabled>+ New chat</button></header>
+      <section class="conversation" id="conversation" aria-label="Conversation" aria-live="polite"><div class="inner"><div class="welcome" id="welcome"><div class="welcome-icon">✳</div><span class="eyebrow">A little clarity, on demand</span><h1>Good questions.<br><em>Grounded answers.</em></h1><p>Connect a database to start a conversation.</p></div><div class="messages" id="messages"></div></div></section>
+      <div class="composer-area"><form class="composer" id="chat-form"><label class="visually-hidden" for="message">Your message</label><textarea id="message" rows="1" maxlength="6000" placeholder="Ask a question..." disabled></textarea><button class="send" id="send" type="submit" aria-label="Send message" disabled>↑</button></form><p class="hint">Answers are based on the connected database.</p></div>
+    </main>
+  </div>
+  <script>
+    const connectForm = document.querySelector('#connect-form');
+    const dbUrl = document.querySelector('#db-url');
+    const connectButton = document.querySelector('#connect-button');
+    const status = document.querySelector('#status');
+    const statusText = document.querySelector('#status-text');
+    const chatForm = document.querySelector('#chat-form');
+    const messageInput = document.querySelector('#message');
+    const sendButton = document.querySelector('#send');
+    const newChatButton = document.querySelector('#new-chat');
+    const messages = document.querySelector('#messages');
+    const welcome = document.querySelector('#welcome');
+    const conversation = document.querySelector('#conversation');
+    let sourceId = null;
+    let sessionId = crypto.randomUUID();
+    let busy = false;
+
+    function setStatus(text, state = '') {
+      status.className = `status ${state}`;
+      statusText.textContent = text;
+    }
+    function setBusy(value) {
+      busy = value;
+      messageInput.disabled = value || !sourceId;
+      sendButton.disabled = value || !sourceId;
+      newChatButton.disabled = value || !sourceId;
+      connectButton.disabled = value;
+      dbUrl.disabled = value;
+    }
+    function addMessage(text, user = false, handoff = false) {
+      welcome.hidden = true;
+      const row = document.createElement('div');
+      row.className = `message${user ? ' user' : ''}`;
+      if (!user) {
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        avatar.textContent = 'e';
+        row.append(avatar);
+      }
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      if (handoff) {
+        const label = document.createElement('div');
+        label.className = 'handoff';
+        label.textContent = 'Human assistance requested';
+        bubble.append(label);
+      }
+      row.append(bubble);
+      messages.append(row);
+      conversation.scrollTop = conversation.scrollHeight;
+      return row;
+    }
+    function resetConversation() {
+      sessionId = crypto.randomUUID();
+      messages.replaceChildren();
+      welcome.hidden = false;
+      welcome.querySelector('p').textContent = sourceId ? 'Your database is connected. What would you like to know?' : 'Connect a database to start a conversation.';
+    }
+    async function post(path, body) {
+      const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(typeof result.detail === 'string' ? result.detail : 'Something went wrong. Please try again.');
+      return result;
+    }
+    connectForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (busy) return;
+      setBusy(true);
+      setStatus('Connecting...');
+      try {
+        const result = await post('/connect', {db_url:dbUrl.value.trim()});
+        if (typeof result.source_id !== 'string') throw new Error('The connection response was incomplete.');
+        sourceId = result.source_id;
+        dbUrl.value = '';
+        setStatus('Database connected', 'connected');
+        connectButton.textContent = 'Connect another database';
+        resetConversation();
+      } catch (error) {
+        setStatus(error.message, 'error');
+      } finally {
+        setBusy(false);
+        if (sourceId) messageInput.focus();
+      }
+    });
+    chatForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text || !sourceId || busy) return;
+      messageInput.value = '';
+      messageInput.style.height = '';
+      addMessage(text, true);
+      setBusy(true);
+      const pending = addMessage('Thinking...');
+      try {
+        const result = await post('/chat', {source_id:sourceId, session_id:sessionId, message:text});
+        pending.remove();
+        if (typeof result.answer !== 'string') throw new Error('The response was incomplete.');
+        addMessage(result.answer, false, result.handoff === true);
+      } catch (error) {
+        pending.remove();
+        addMessage(error.message);
+      } finally {
+        setBusy(false);
+        messageInput.focus();
+      }
+    });
+    messageInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); chatForm.requestSubmit(); }
+    });
+    messageInput.addEventListener('input', () => { messageInput.style.height = 'auto'; messageInput.style.height = `${Math.min(messageInput.scrollHeight, 130)}px`; });
+    document.querySelector('#reveal').addEventListener('click', event => {
+      const visible = dbUrl.type === 'password';
+      dbUrl.type = visible ? 'text' : 'password';
+      event.currentTarget.textContent = visible ? 'Hide' : 'Show';
+      event.currentTarget.setAttribute('aria-label', visible ? 'Hide connection URL' : 'Show connection URL');
+    });
+    newChatButton.addEventListener('click', () => { resetConversation(); messageInput.focus(); });
+  </script>
+</body>
+</html>
