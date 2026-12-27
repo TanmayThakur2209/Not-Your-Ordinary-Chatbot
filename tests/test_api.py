@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import re
 
 from fastapi.testclient import TestClient
 import pytest
@@ -53,10 +54,10 @@ def test_frontend_and_assets_are_available():
     with TestClient(app) as client:
         response = client.get('/')
         assert response.status_code == 200
-        assert '/assets/style.css' in response.text
-        assert '/assets/chat.js' in response.text
-        assert client.get('/assets/style.css').status_code == 200
-        assert client.get('/assets/chat.js').status_code == 200
+        assets = re.findall(r'(?:src|href)="(/assets/[^"]+)"', response.text)
+        assert len(assets) >= 2
+        for asset in assets:
+            assert client.get(asset).status_code == 200
 
 
 @pytest.mark.skipif(not os.getenv('TEST_DB_URL'), reason='requires local practice Postgres')

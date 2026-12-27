@@ -17,7 +17,7 @@ Create a read-only user for the app:
 docker exec ekam-practice-postgres psql -U postgres -d practice -c "CREATE ROLE practice_reader LOGIN PASSWORD 'practice-reader-local'; GRANT USAGE ON SCHEMA public TO practice_reader; GRANT SELECT ON ALL TABLES IN SCHEMA public TO practice_reader;"
 ```
 
-Run `python -m app`, open `http://127.0.0.1:8000`, and connect with `postgresql://practice_reader:practice-reader-local@127.0.0.1:55433/practice`. To restart an existing practice container, run `docker start ekam-practice-postgres`.
+Run `npm ci` and `npm run build` to build the React frontend. Run `python -m app`, open `http://127.0.0.1:8000`, and connect with `postgresql://practice_reader:practice-reader-local@127.0.0.1:55433/practice`. To restart an existing practice container, run `docker start ekam-practice-postgres`.
 
 ## Verify
 

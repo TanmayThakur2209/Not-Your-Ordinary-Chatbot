@@ -22,11 +22,11 @@ pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 ```
 
-Set `LLM_API_KEY` and `CLOUDFLARE_ACCOUNT_ID` in `.env`, then run `python -m app` and open [http://127.0.0.1:8000](http://127.0.0.1:8000). Connect a PostgreSQL database using its connection URL.
+Set `LLM_API_KEY` and `CLOUDFLARE_ACCOUNT_ID` in `.env`. Install Node.js, run `npm ci` and `npm run build`, then run `python -m app` and open [http://127.0.0.1:8000](http://127.0.0.1:8000). For React development, run `npm run dev` in a second terminal while the API runs on port 8000.
 
 ## Code guide
 
-- `public/` contains the web interface.
+- `frontend/` contains the React interface. Vite builds it into `public/`.
 - `app/main.py` defines the API endpoints and request deadlines.
 - `app/schema.py` and `app/database.py` inspect and query PostgreSQL.
 - `app/sql_guard.py` checks model-generated SQL.
