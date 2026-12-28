@@ -1,6 +1,6 @@
-# Not Your Ordinary Chatbot Assistant
+# Not Your Ordinary Chatbot | PostgreSQL Database Assistant
 
-It answers natural-language questions about unfamiliar PostgreSQL databases. Connect a database and ask about its business data in a responsive chat interface. Answers are grounded in live query results; questions that cannot be answered safely are handed off.
+Connect a PostgreSQL database and ask questions in plain language. NYOC discovers its schema, queries live data safely, and returns evidence-grounded answers or hands off when it cannot answer safely.
 
 ## How it works
 
