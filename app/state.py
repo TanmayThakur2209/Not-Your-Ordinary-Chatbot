@@ -72,7 +72,7 @@ class State:
         if not self.redis_url:
             self.sources[source_id] = source
             return
-        await self.put(f'ekam:source:{source_id}', {
+        await self.put(f'nyoc:source:{source_id}', {
             'options': source.options,
             'tables': [asdict(table) for table in source.schema.tables.values()],
         })
@@ -80,7 +80,7 @@ class State:
     async def get_source(self, source_id: str) -> Source | None:
         if not self.redis_url:
             return self.sources.get(source_id)
-        value = await self.get(f'ekam:source:{source_id}')
+        value = await self.get(f'nyoc:source:{source_id}')
         if value is None:
             return None
         tables = [Table(**{**table, 'keys': tuple(table['keys'])}) for table in value['tables']]
@@ -89,7 +89,7 @@ class State:
     @staticmethod
     def session_key(source_id: str, session_id: str) -> str:
         digest = sha256(json.dumps([source_id, session_id]).encode()).hexdigest()
-        return f'ekam:session:{digest}'
+        return f'nyoc:session:{digest}'
 
     async def get_history(self, key: str) -> list[str]:
         if self.redis_url:

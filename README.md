@@ -1,37 +1,38 @@
-﻿# Ekam database assistant
+# Not Your Ordinary Chatbot Assistant
 
-A customer-support chat interface and API for questions about an unfamiliar PostgreSQL database.
+It answers natural-language questions about unfamiliar PostgreSQL databases. Connect a database and ask about its business data in a responsive chat interface. Answers are grounded in live query results; questions that cannot be answered safely are handed off.
 
 ## How it works
 
-1. `/connect` inspects the accessible tables, columns and keys, then returns a source ID.
-2. `/chat` sends the schema and conversation context to Cloudflare Workers AI. The model requests SQL queries or a human handoff.
-3. The SQL guard parses each query and restricts it to permitted read-only operations. PostgreSQL executes it in a read-only transaction with time and result limits.
-4. The model answers using the query results. Redis stores encrypted connection details and conversation messages so Vercel instances can share sessions.
+1. **Connect:** `POST /connect` validates the PostgreSQL URL and discovers accessible tables, columns, and keys.
+2. **Understand:** `POST /chat` sends the discovered schema, conversation context, and question to an OpenAI-compatible model endpoint.
+3. **Query safely:** The model proposes read-only SQL. A PostgreSQL parser checks it against discovered tables and approved operations. Queries run in read-only transactions with time and result limits.
+4. **Answer with evidence:** The model uses returned rows to answer. If evidence is missing or uncertain, the API returns a human handoff.
 
-The model can make mistakes. The practice benchmark identified incorrect answers, so review accuracy before relying on the service.
+## Architecture
+
+- **Frontend:** React, Tailwind CSS, and Vite
+- **API:** FastAPI endpoints in `app/main.py`
+- **Database safety:** Schema discovery, `pglast` SQL validation, and Psycopg read-only queries
+- **Model:** OpenAI-compatible chat completions, configured through environment variables
+- **Session state:** In-memory locally; encrypted Upstash Redis across Vercel instances
 
 ## Run locally
 
-Install Python 3.12 or 3.13, then run:
+Requires Python 3.15 and Node.js.
 
 ```powershell
+git clone https://github.com/TanmayThakur2209/Not-Your-Ordinary-Chatbot.git
+cd Not-Your-Ordinary-Chatbot
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 Copy-Item .env.example .env
+npm ci
+npm run build
+python -m app
 ```
 
-Set `LLM_API_KEY` and `CLOUDFLARE_ACCOUNT_ID` in `.env`. Install Node.js, run `npm ci` and `npm run build`, then run `python -m app` and open [http://127.0.0.1:8000](http://127.0.0.1:8000). For React development, run `npm run dev` in a second terminal while the API runs on port 8000.
+Set your model provider variables in `.env`, then open [http://127.0.0.1:8000](http://127.0.0.1:8000). For Vercel, configure model credentials, Upstash Redis credentials, and `STATE_ENCRYPTION_KEY`. Use a read-only database role; the database must be publicly reachable from Vercel.
 
-## Code guide
-
-- `frontend/` contains the React interface. Vite builds it into `public/`.
-- `app/main.py` defines the API endpoints and request deadlines.
-- `app/schema.py` and `app/database.py` inspect and query PostgreSQL.
-- `app/sql_guard.py` checks model-generated SQL.
-- `app/assistant.py` and `app/model.py` handle the model conversation.
-- `app/state.py` stores sources and sessions.
-- `scripts/` loads and evaluates the supplied practice data.
-
-See [RUNBOOK.md](RUNBOOK.md) for practice data, tests and Vercel configuration.
+Live app: [notyourordinarychatbot.vercel.app](https://notyourordinarychatbot.vercel.app). See [RUNBOOK.md](RUNBOOK.md) for practice-data setup and evaluation.

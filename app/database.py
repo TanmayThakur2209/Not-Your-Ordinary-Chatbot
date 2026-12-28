@@ -38,7 +38,7 @@ def connection_options(url: str) -> dict:
             'user': unquote(parsed.username),
             'password': unquote(parsed.password or ''),
             'connect_timeout': 5,
-            'application_name': 'ekam-support',
+            'application_name': 'nyoc-assistant',
             **parameters,
         }
     except (ValueError, TypeError) as exc:

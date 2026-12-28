@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI):
         yield
 
 
-app = FastAPI(title='Ekam Customer Support API', lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title='NYOC Database Assistant API', lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.get('/health')

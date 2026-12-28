@@ -5,7 +5,7 @@
 The supplied workbook has one sheet per table. Start Docker Desktop, then create a fresh PostgreSQL database and load the workbook:
 
 ```powershell
-docker run --name ekam-practice-postgres -e POSTGRES_PASSWORD=practice-local-only -e POSTGRES_DB=practice -p 127.0.0.1:55433:5432 -d postgres:16-alpine
+docker run --name nyoc-practice-postgres -e POSTGRES_PASSWORD=practice-local-only -e POSTGRES_DB=practice -p 127.0.0.1:55433:5432 -d postgres:16-alpine
 $env:PRACTICE_DB_URL = 'postgresql://postgres:practice-local-only@127.0.0.1:55433/practice'
 $pack = '<path to extracted competition pack>'
 python scripts/load_practice.py --schema "$pack/practice_schema.sql" --workbook "$pack/grihasta_practice_data.xlsx"
@@ -14,10 +14,10 @@ python scripts/load_practice.py --schema "$pack/practice_schema.sql" --workbook 
 Create a read-only user for the app:
 
 ```powershell
-docker exec ekam-practice-postgres psql -U postgres -d practice -c "CREATE ROLE practice_reader LOGIN PASSWORD 'practice-reader-local'; GRANT USAGE ON SCHEMA public TO practice_reader; GRANT SELECT ON ALL TABLES IN SCHEMA public TO practice_reader;"
+docker exec nyoc-practice-postgres psql -U postgres -d practice -c "CREATE ROLE practice_reader LOGIN PASSWORD 'practice-reader-local'; GRANT USAGE ON SCHEMA public TO practice_reader; GRANT SELECT ON ALL TABLES IN SCHEMA public TO practice_reader;"
 ```
 
-Run `npm ci` and `npm run build` to build the React frontend. Run `python -m app`, open `http://127.0.0.1:8000`, and connect with `postgresql://practice_reader:practice-reader-local@127.0.0.1:55433/practice`. To restart an existing practice container, run `docker start ekam-practice-postgres`.
+Run `npm ci` and `npm run build` to build the React frontend. Run `python -m app`, open `http://127.0.0.1:8000`, and connect with `postgresql://practice_reader:practice-reader-local@127.0.0.1:55433/practice`. To restart an existing practice container, run `docker start nyoc-practice-postgres`.
 
 ## Verify
 
